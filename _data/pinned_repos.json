@@ -1,0 +1,22 @@
+[
+  {
+    "name": "deobfninja",
+    "url": "https://github.com/mitsuakki/deobfninja",
+    "description": "Recipe & ML-driven binary deobfuscation for Binary Ninja"
+  },
+  {
+    "name": "baremetal-kernel",
+    "url": "https://github.com/mitsuakki/baremetal-kernel",
+    "description": "A from scratch x86-64 kernel built for learning purposes"
+  },
+  {
+    "name": "slither-observer",
+    "url": "https://github.com/mitsuakki/slither-observer",
+    "description": "Inspect and explore the slither.io WebSocket protocol."
+  },
+  {
+    "name": "porygon-ai",
+    "url": "https://github.com/mitsuakki/porygon-ai",
+    "description": "Reinforcement learning AI for Pokémon Showdown, exploring the impact of memory on agent performance"
+  }
+]

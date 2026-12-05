@@ -12,29 +12,31 @@
   {% seo %}
 </head>
 <body>
-  <div class="container">
-    <nav class="top-nav">
-      <a href="{{ '/' | relative_url }}">~/</a>
-      <a href="{{ '/about/' | relative_url }}">~/about</a>
-      <a href="{{ '/projects/' | relative_url }}">~/projects</a>
-      <a href="{{ '/feed.xml' | relative_url }}">~/rss</a>
-      <a href="https://github.com/mitsuakki">~/github</a>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="masthead">
+    <nav class="top-nav" aria-label="Main navigation">
+      <a class="wordmark" href="{{ '/' | relative_url }}" aria-label="Mitsuakki home"><span aria-hidden="true">~/</span>{{ site.author.github }}</a>
+      <div class="nav-pages">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% elsif page.layout == 'post' or page.layout == 'tag' %} class="section-active"{% endif %}>Writing</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} aria-current="page"{% endif %}>About</a>
+      </div>
+      <a class="nav-search" href="{{ '/search/' | relative_url }}"{% if page.url == '/search/' %} aria-current="page"{% endif %}><span class="search-icon" aria-hidden="true"></span>Search</a>
     </nav>
-    <main>
+  </header>
+  <div class="container{% if page.url == '/' %} container-home{% endif %}">
+    <main id="main-content" tabindex="-1">
       {{ content }}
     </main>
     <footer>
-      <span>
-        <span class="prompt">$</span>
-        <a href="https://github.com/mitsuakki">{{ site.author.name }}</a>
-        . no trackers, just text &amp; code
-      </span>
+      <span>{{ site.author.name }} <span aria-hidden="true">·</span> <a href="{{ '/' | relative_url }}">@{{ site.author.github }}</a></span>
       <span class="footer-links">
-        <a href="https://github.com/mitsuakki">gh</a>
-        <a href="https://linkedin.com/in/alexis-dauge">li</a>
+        <a href="https://github.com/{{ site.author.github }}">GitHub <span aria-hidden="true">↗</span></a>
+        <a href="https://linkedin.com/in/{{ site.author.linkedin }}">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
       </span>
     </footer>
   </div>
+  {% if page.layout == 'post' or page.layout == 'project' %}
   <script>
   MathJax = {
     tex: {
@@ -72,8 +74,8 @@
     var wrapper = el.closest('div.highlighter-rouge') || el.closest('pre');
     if (wrapper) wrapper.replaceWith(pre);
   });
-  mermaid.initialize({ startOnLoad: true, theme: 'dark' });
-  if (document.querySelectorAll('pre.mermaid').length > 0) {
+  if (window.mermaid && document.querySelector('pre.mermaid')) {
+    mermaid.initialize({ startOnLoad: false, theme: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'neutral' });
     mermaid.run();
   }
 
@@ -116,5 +118,6 @@
     }
   });
   </script>
+  {% endif %}
 </body>
 </html>

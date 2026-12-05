@@ -6,28 +6,27 @@ lang: en
 ---
 
 <div class="profile-block">
-  <img src="{{ '/assets/img/avatar.png' | relative_url }}" alt="mitsuakki" class="profile-avatar">
+  <img src="{{ 'https://avatars.githubusercontent.com/u/69150061?v=4' | relative_url }}" alt="mitsuakki" class="profile-avatar">
   <div class="profile-text">
     <h1>Alexis M. Daugé <span style="color: var(--fg-muted); font-size: 0.85rem; font-weight: 400;">@mitsuakki</span></h1>
     <p>Software &amp; reverse engineer. Cognitive science student at <a href="https://ensc.bordeaux-inp.fr/">ENSC Bordeaux INP</a>.</p>
   </div>
 </div>
 
-## projects
+{% assign pins = site.data.pinned_repos %}
+{% if pins and pins.size > 0 %}
+## Pinned projects
 
 <dl>
-  <dt><a href="https://github.com/mitsuakki/deobfninja">deobfninja</a></dt>
-  <dd>C++ deobfuscation plugin for Binary Ninja. Opaque predicates, control flow flattening, mixed boolean arithmetic. ~50× faster than equivalent Python.</dd>
-
-  <dt><a href="https://github.com/mitsuakki/reverse-mcp">reverse-mcp</a></dt>
-  <dd>Docker-based RE lab. Ghidra, radare2, angr + shell, exposed as MCP servers for AI agents. 5 specialized Claude Code agents included.</dd>
-
-  <dt><a href="https://github.com/mitsuakki/x86-kernel">x86-kernel</a></dt>
-  <dd>From-scratch x86_64 kernel. Bare metal, NASM, QEMU. No AI used. Written to learn.</dd>
-
-  <dt><a href="https://github.com/sarumc/bds-sdk-generator">bds-sdk-generator</a> <span class="badge badge-yellow">archived</span></dt>
-  <dd>Reconstructing PDB symbols into compilable C headers for Bedrock Dedicated Server modding.</dd>
+  {% for repo in pins %}
+  <dt><a href="{{ repo.url | escape }}">{{ repo.name | escape }}</a></dt>
+  {% if repo.description %}
+  <dd>{{ repo.description | escape }}</dd>
+  {% endif %}
+  {% endfor %}
 </dl>
+
+{% endif %} 
 
 ## tools
 

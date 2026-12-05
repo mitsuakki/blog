@@ -27,23 +27,30 @@ lang: en
 </style>
 
 <section class="post-list">
-  <h2>search</h2>
-  <input type="search" class="search-input" id="search-input" placeholder="search posts and projects..." autofocus>
+  <h1>Search</h1>
+  <input type="search" class="search-input" id="search-input" aria-label="Search posts and projects" placeholder="Search posts and projects…" autofocus>
   <ul id="search-results"></ul>
-  <p id="search-empty" class="search-empty"></p>
+  <p id="search-empty" class="search-empty" role="status"></p>
 </section>
 
-<script src="https://cdn.jsdelivr.net/npm/lunr@2.3.9/lunr.min.js"></script>
+<script src="{{ '/assets/js/lunr-2.3.9.min.js' | relative_url }}"></script>
 <script>
 (function() {
   var input = document.getElementById('search-input');
   var results = document.getElementById('search-results');
   var empty = document.getElementById('search-empty');
   var idx = null;
+  var indexUnavailable = false;
   var docs = {};
 
+  var initialQuery = new URLSearchParams(window.location.search).get('q');
+  if (initialQuery && !input.value) input.value = initialQuery;
+
   fetch('{{ "/search.json" | relative_url }}')
-    .then(function(r) { return r.json(); })
+    .then(function(response) {
+      if (!response.ok) throw new Error('Search index unavailable');
+      return response.json();
+    })
     .then(function(data) {
       idx = lunr(function() {
         this.ref('url');
@@ -56,15 +63,17 @@ lang: en
           this.add(doc);
         }, this);
       });
-      // Search from URL param once index is ready
-      var params = new URLSearchParams(window.location.search);
-      var q = params.get('q');
-      if (q) { input.value = q; doSearch(q); }
+      doSearch(input.value.trim());
+    })
+    .catch(function() {
+      indexUnavailable = true;
+      doSearch(input.value.trim());
     });
 
   function doSearch(q) {
     results.innerHTML = '';
-    if (!idx) { empty.textContent = 'index loading...'; return; }
+    if (indexUnavailable) { empty.textContent = 'Search is temporarily unavailable.'; return; }
+    if (!idx) { empty.textContent = 'Loading search index…'; return; }
     if (!q || q.length < 2) { empty.textContent = ''; return; }
     var matches = idx.search(q);
     if (matches.length === 0) { empty.textContent = 'no results for "' + q + '"'; return; }

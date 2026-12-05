@@ -1,55 +1,71 @@
 ---
 ---
-/* ==========================================================================
-   blog de mitsuakki. terminal-pro theme
-   Reverse engineering blog by Alexis M. Daugé (@mitsuakki)
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("../fonts/instrument-serif.woff2") format("woff2");
+  font-display: swap;
+}
 
-   Dark. Monospace-heavy. Code-first. No JS. No trackers.
-   ========================================================================== */
-
-/* --- CSS Variables --------------------------------------------- */
 :root {
-  /* Palette: GitHub-dark inspired, tuned for readability */
-  --bg:              #0d1117;
-  --bg-alt:          #161b22;
-  --bg-highlight:    #1c2128;
-  --bg-overlay:      #21262d;
-  --fg:              #c9d1d9;
-  --fg-dim:          #8b949e;
-  --fg-muted:        #6e7681;
-  --accent:          #58a6ff;
-  --accent-emph:     #79c0ff;
-  --green:           #3fb950;
-  --green-dim:       #2ea043;
-  --yellow:          #d2991d;
-  --orange:          #db6d28;
-  --red:             #f85149;
-  --purple:          #a371f7;
-  --pink:            #db61a2;
-  --cyan:            #39c5cf;
-  --border:          #30363d;
-  --border-light:    #21262d;
+  color-scheme: light;
+  --bg: #f8f5ed;
+  --bg-alt: #f2ede2;
+  --bg-highlight: #ede7db;
+  --bg-overlay: #e9e3d6;
+  --fg: #26241f;
+  --fg-dim: #565149;
+  --fg-muted: #666055;
+  --accent: #983b2d;
+  --accent-emph: #70291e;
+  --green: #305c45;
+  --yellow: #795512;
+  --orange: #943d22;
+  --red: #a1302c;
+  --purple: #704b8f;
+  --pink: #a23c70;
+  --cyan: #21636a;
+  --border: #cfc7b8;
+  --border-light: #ded7c9;
+  --masthead-bg: #292923;
+  --masthead-fg: #f9f5e9;
+  --masthead-muted: #d3ccbd;
+  --masthead-accent: #eca88e;
+  --portrait-bg: #ede8da;
+  --portrait-grid: #dbd3c3;
 
-  /* Semantic */
-  --info:            var(--accent);
-  --warn:            var(--yellow);
-  --err:             var(--red);
-  --ok:              var(--green);
-  --note:            var(--purple);
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Cascadia Code", Consolas, monospace;
+  --font-sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --content-width: 53rem;
+  --site-width: 69rem;
+  --content-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 4px;
+  --ease: 0.2s ease;
+}
 
-  /* Typography */
-  --font-mono:       "JetBrains Mono", "Fira Code", "Cascadia Code",
-                     "SF Mono", "Consolas", "Liberation Mono", monospace;
-  --font-sans:       -apple-system, BlinkMacSystemFont, "Segoe UI",
-                     Helvetica, Arial, sans-serif;
-
-  /* Spacing */
-  --content-width:   820px;
-  --content-pad:     1.5rem;
-  --radius:          6px;
-
-  /* Transitions */
-  --ease:            0.2s ease;
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #23221e;
+    --bg-alt: #2a2823;
+    --bg-highlight: #302d26;
+    --bg-overlay: #38342c;
+    --fg: #f2ebdd;
+    --fg-dim: #c8bfb0;
+    --fg-muted: #b7ad9e;
+    --accent: #efad95;
+    --accent-emph: #ffd1bf;
+    --green: #a8cfad;
+    --yellow: #dfc082;
+    --orange: #efae8b;
+    --red: #f59f98;
+    --purple: #d5b6ed;
+    --pink: #f1a9c8;
+    --cyan: #9ccecb;
+    --border: #5e574a;
+    --border-light: #484237;
+    --masthead-bg: #191915;
+  }
 }
 
 /* --- Reset & Base ---------------------------------------------- */
@@ -80,13 +96,13 @@ body {
 /* --- Selection ------------------------------------------------- */
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
   text-shadow: none;
 }
 
 ::-moz-selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--bg);
   text-shadow: none;
 }
 
@@ -115,44 +131,352 @@ body {
   scrollbar-color: var(--border) var(--bg);
 }
 
-/* --- Layout ---------------------------------------------------- */
+/* --- Site layout and navigation -------------------------------- */
 .container {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: var(--content-pad) 1.25rem 3rem;
+  padding: clamp(2.5rem, 5vw, 4.5rem) var(--content-pad) 2rem;
 }
 
-/* --- Navigation ------------------------------------------------ */
+.container-home {
+  max-width: var(--site-width);
+  padding-top: 0;
+}
+
+.masthead {
+  background: var(--masthead-bg);
+  border-top: 3px solid var(--masthead-accent);
+}
+
 .top-nav {
+  max-width: var(--site-width);
+  min-height: 4.15rem;
+  margin: 0 auto;
+  padding: 0 var(--content-pad);
   display: flex;
-  gap: 1.5rem;
-  padding: 0.5rem 0 0.75rem;
-  margin-bottom: 2rem;
-  border-bottom: 1px solid var(--border);
+  align-items: center;
+  gap: clamp(1.25rem, 4vw, 3.25rem);
   font-family: var(--font-mono);
-  font-size: 0.825rem;
-  align-items: baseline;
+  font-size: 0.82rem;
 }
 
 .top-nav a {
-  color: var(--fg-dim);
+  color: var(--masthead-muted);
   text-decoration: none;
-  padding: 0.2em 0;
-  border-bottom: 1px solid transparent;
-  transition: color var(--ease), border-color var(--ease);
 }
 
 .top-nav a:hover,
-.top-nav a:focus-visible {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  outline: none;
+.top-nav a[aria-current],
+.top-nav .section-active {
+  color: var(--masthead-fg);
 }
 
-/* --- Site Header ----------------------------------------------- */
-.site-header {
-  margin-bottom: 3rem;
-  padding: 1rem 0;
+.top-nav a:focus-visible {
+  outline-color: var(--masthead-accent);
+}
+
+.top-nav .wordmark {
+  color: var(--masthead-fg);
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.wordmark span {
+  color: var(--masthead-accent);
+  margin-right: 0.18em;
+}
+
+.nav-pages {
+  display: flex;
+  align-self: stretch;
+  gap: clamp(1rem, 3vw, 2.25rem);
+}
+
+.nav-pages a {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding-block: 0.6rem;
+}
+
+.nav-pages a[aria-current]::after,
+.nav-pages .section-active::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: 2px solid var(--masthead-accent);
+}
+
+.nav-search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: auto;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid #625d50;
+  border-radius: var(--radius);
+}
+
+.nav-search:hover,
+.nav-search[aria-current] {
+  border-color: var(--masthead-accent);
+}
+
+.search-icon {
+  width: 0.68rem;
+  height: 0.68rem;
+  position: relative;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.search-icon::after {
+  content: "";
+  position: absolute;
+  width: 0.32rem;
+  right: -0.23rem;
+  bottom: -0.12rem;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 1;
+  top: 0.5rem;
+  left: 0.5rem;
+  padding: 0.65rem 1rem;
+  background: var(--bg);
+  transform: translateY(-150%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* --- Homepage -------------------------------------------------- */
+.home-profile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(12rem, 23vw, 16rem);
+  align-items: center;
+  gap: clamp(2rem, 8vw, 7rem);
+  padding-block: clamp(3rem, 6vw, 5.15rem) clamp(3rem, 5vw, 4.25rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  margin-bottom: 0.7rem;
+  color: var(--accent);
+  font: 0.74rem/1.5 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.home-intro h1 {
+  margin: 0 0 1.05rem;
+  font-size: clamp(3.75rem, 7.5vw, 6.7rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+}
+
+.home-description {
+  max-width: 36rem;
+  color: var(--fg-dim);
+  font-size: clamp(1rem, 1.5vw, 1.12rem);
+  line-height: 1.75;
+  margin-bottom: 1.4rem;
+}
+
+.home-description a {
+  text-decoration: underline;
+  text-underline-offset: 0.17em;
+}
+
+.profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.profile-link {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--fg);
+  font: 0.8rem/1.5 var(--font-mono);
+}
+
+.profile-link:hover {
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.profile-link span,
+.aside-link span {
+  margin-left: 0.3em;
+  color: var(--accent);
+}
+
+.home-portrait {
+  margin: 0;
+}
+
+.portrait-frame {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.12;
+  border: 1px solid var(--portrait-grid);
+  background-color: var(--portrait-bg);
+  background-image:
+    linear-gradient(var(--portrait-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--portrait-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: center;
+}
+
+.portrait-frame img {
+  display: block;
+  width: 69%;
+  height: auto;
+  border: 1px solid #d6cec0;
+  box-shadow: 4px 5px 0 #c9beac;
+  transform: rotate(-6deg);
+}
+
+.home-portrait figcaption {
+  margin: 0.65rem 0 0;
+  text-align: right;
+  font: 0.73rem/1.5 var(--font-mono);
+}
+
+.home-index {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(12rem, 23vw, 16rem);
+  gap: clamp(2rem, 5vw, 4.25rem);
+  margin-top: clamp(1.75rem, 4vw, 2.65rem);
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-heading h2 {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-size: 2.85rem;
+  line-height: 1;
+}
+
+.section-heading a,
+.aside-link {
+  font: 0.78rem/1.5 var(--font-mono);
+}
+
+.writing-list,
+.writing-tags,
+.topic-list {
+  list-style: none;
+  margin: 0;
+}
+
+.writing-entry {
+  display: grid;
+  grid-template-columns: 6.2rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 0.75rem;
+  padding: 1.1rem 0;
+  margin: 0;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.writing-entry time,
+.writing-tags {
+  color: var(--fg-muted);
+  font: 0.73rem/1.5 var(--font-mono);
+}
+
+.writing-title {
+  color: var(--fg);
+  font: 1.7rem/1.05 var(--font-display);
+  text-underline-offset: 0.12em;
+}
+
+.writing-arrow {
+  color: var(--accent);
+  font: 0.85rem/1.5 var(--font-mono);
+}
+
+.writing-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.65rem;
+  margin-top: 0.4rem;
+}
+
+.writing-tags li,
+.topic-list li {
+  margin: 0;
+}
+
+.writing-tags li + li::before {
+  content: "·";
+  margin-right: 0.65rem;
+}
+
+.home-aside {
+  border-left: 1px solid var(--border);
+  padding-left: clamp(1rem, 3vw, 1.85rem);
+}
+
+.home-aside section + section {
+  border-top: 1px solid var(--border);
+  margin-top: 1.45rem;
+  padding-top: 1.15rem;
+}
+
+.home-aside h2 {
+  margin: 0 0 0.5rem;
+  padding: 0;
+  border: 0;
+  font-size: 1.85rem;
+}
+
+.home-aside p {
+  margin-bottom: 0.45rem;
+  font-size: 0.9rem;
+  color: var(--fg-dim);
+}
+
+.topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.topic-list a {
+  display: block;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--fg-dim);
+  font: 0.72rem/1.5 var(--font-mono);
+}
+
+.topic-list a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  text-decoration: none;
 }
 
 /* --- Profile Block (avatar + text) ----------------------------- */
@@ -160,7 +484,7 @@ body {
   display: flex;
   gap: 1.25rem;
   align-items: center;
-  margin-bottom: 1rem;
+  margin-bottom: 2rem;
 }
 
 .profile-avatar {
@@ -178,7 +502,7 @@ body {
 
 .profile-text h1 {
   margin: 0 0 0.25rem;
-  font-size: 1.3rem;
+  font-size: clamp(2.35rem, 5vw, 3.75rem);
   border-bottom: none;
   padding-bottom: 0;
 }
@@ -190,27 +514,10 @@ body {
 }
 
 
-.tagline {
-  color: var(--fg-dim);
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  letter-spacing: -0.01em;
-}
-
 /* --- Post List ------------------------------------------------- */
-.post-list h2 {
-  font-family: var(--font-mono);
-  font-size: 0.95rem;
-  color: var(--fg-dim);
-  margin-bottom: 1.25rem;
-  font-weight: 600;
-  text-transform: lowercase;
-}
-
-.post-list h2::before {
-  content: "$ ls ";
-  color: var(--green);
-  font-weight: 400;
+.post-list h1 {
+  margin-top: 0;
+  font-size: clamp(2.6rem, 6vw, 4rem);
 }
 
 .post-list ul {
@@ -318,11 +625,9 @@ body {
 }
 
 .post-header h1 {
-  font-family: var(--font-mono);
-  font-size: 1.6rem;
-  color: #f0f6fc;
-  margin-bottom: 0.6rem;
-  line-height: 1.3;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  margin: 0 0 0.8rem;
+  line-height: 1.03;
   letter-spacing: -0.02em;
 }
 
@@ -353,17 +658,18 @@ a:hover {
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-weight: 400;
   color: var(--fg);
   margin: 2rem 0 0.75rem;
   line-height: 1.35;
   scroll-margin-top: 1rem;
 }
 
-h1 { font-size: 1.6rem; }
-h2 { font-size: 1.3rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
-h3 { font-size: 1.1rem; color: #e6edf3; }
-h4 { font-size: 1rem; color: var(--fg-dim); }
+h1 { font-size: 2.85rem; }
+h2 { font-size: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.35rem; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.25rem; }
 h5 { font-size: 0.9rem; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 0.05em; }
 h6 { font-size: 0.85rem; color: var(--fg-muted); }
 
@@ -390,12 +696,12 @@ p {
 }
 
 strong, b {
-  color: #f0f6fc;
+  color: var(--fg);
   font-weight: 600;
 }
 
 em, i {
-  color: #e6edf3;
+  color: var(--fg);
 }
 
 small {
@@ -816,13 +1122,6 @@ a.tag:hover {
 .badge-blue   { background: rgba(88, 166, 255, 0.15);  color: var(--accent); }
 .badge-purple { background: rgba(163, 113, 247, 0.15); color: var(--purple); }
 
-/* --- Terminal Prompt ------------------------------------------- */
-.prompt {
-  color: var(--green);
-  font-family: var(--font-mono);
-  user-select: none;
-}
-
 /* --- Footer ---------------------------------------------------- */
 footer {
   margin-top: 3.5rem;
@@ -836,11 +1135,6 @@ footer {
   gap: 0.5rem 1.5rem;
   justify-content: space-between;
   align-items: baseline;
-}
-
-footer .prompt {
-  color: var(--green);
-  margin-right: 0.3rem;
 }
 
 footer a {
@@ -863,7 +1157,8 @@ footer a:hover {
     color: #000;
   }
 
-  .top-nav,
+  .masthead,
+  .skip-link,
   .post-nav,
   footer,
   .post-tags {
@@ -898,18 +1193,27 @@ footer a:hover {
 
 /* --- Responsive ------------------------------------------------ */
 @media (max-width: 700px) {
-  :root {
-    --content-pad: 1rem;
+  .home-profile {
+    gap: 1.5rem;
   }
 
-  html {
-    font-size: 15px;
+  .home-index {
+    grid-template-columns: 1fr;
   }
 
-  .container {
-    padding: 1rem;
+  .home-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding: 0;
+    border: 0;
   }
 
+  .home-aside section + section {
+    border: 0;
+    margin: 0;
+    padding: 0;
+  }
 
   .profile-block {
     flex-direction: column;
@@ -922,14 +1226,6 @@ footer a:hover {
     height: 56px;
   }
 
-  .top-nav {
-    gap: 1rem;
-    font-size: 0.8rem;
-    overflow-x: auto;
-    flex-wrap: nowrap;
-    -webkit-overflow-scrolling: touch;
-  }
-
   .post-entry {
     flex-direction: column;
     gap: 0.1rem;
@@ -939,18 +1235,6 @@ footer a:hover {
   .post-entry .post-tags {
     margin-left: 0;
     margin-top: 0.3rem;
-  }
-
-  .post-header h1 {
-    font-size: 1.35rem;
-  }
-
-  h2 {
-    font-size: 1.15rem;
-  }
-
-  h3 {
-    font-size: 1rem;
   }
 
   pre {
@@ -993,6 +1277,43 @@ footer a:hover {
   }
 }
 
+@media (max-width: 540px) {
+  .top-nav {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 1rem;
+    padding-top: 0.7rem;
+  }
+
+  .nav-pages {
+    order: 1;
+    width: 100%;
+    gap: 1.5rem;
+  }
+
+  .home-profile {
+    grid-template-columns: 1fr;
+    padding-top: 2.5rem;
+  }
+
+  .home-portrait {
+    width: min(100%, 12rem);
+  }
+
+  .writing-entry {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .writing-entry time {
+    grid-column: 1 / -1;
+  }
+
+  .home-aside {
+    grid-template-columns: 1fr;
+  }
+}
+
 @media (max-width: 420px) {
 
   .post-meta {
@@ -1014,7 +1335,7 @@ footer a:hover {
 }
 
 /* ==========================================================================
-   Rouge Syntax Highlighting. GitHub Dark inspired
+   Rouge syntax highlighting
    Classes below override Rouge's default spans. Keep in sync with _config.yml
    highlighter: rouge
    ========================================================================== */
@@ -1185,51 +1506,3 @@ pre {
 pre:hover .copy-btn { opacity: 1; }
 .copy-btn:hover { color: var(--accent); border-color: var(--accent); }
 .copy-btn.copied { color: var(--green); border-color: var(--green); }
-
-/* --- Light theme ------------------------------------------------ */
-@media (prefers-color-scheme: light) {
-  :root {
-    --bg:              #ffffff;
-    --bg-alt:          #f6f8fa;
-    --bg-highlight:    #f0f0f0;
-    --bg-overlay:      #e8eaed;
-    --fg:              #1f2328;
-    --fg-dim:          #656d76;
-    --fg-muted:        #8b949e;
-    --accent:          #0969da;
-    --accent-emph:     #0550ae;
-    --green:           #1a7f37;
-    --green-dim:       #116329;
-    --yellow:          #9a6700;
-    --orange:          #bc4c00;
-    --red:             #cf222e;
-    --purple:          #8250df;
-    --pink:            #bf3989;
-    --cyan:            #1b7c83;
-    --border:          #d0d7de;
-    --border-light:    #d8dee4;
-    --info:            var(--accent);
-    --warn:            var(--yellow);
-    --err:             var(--red);
-    --ok:              var(--green);
-    --note:            var(--purple);
-  }
-  body { -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; }
-  .highlight .gd { background: rgba(207, 34, 46, 0.1); }
-  .highlight .gi { background: rgba(26, 127, 55, 0.1); }
-  .tag, .post-tags code, .post-tag {
-    background: var(--bg-overlay);
-    border-color: var(--border);
-  }
-  .callout { background: var(--bg-alt); }
-
-  /* Rouge highlight overrides for light */
-  .highlight { background: var(--bg-alt); border-color: var(--border); }
-  .highlight .c, .highlight .c1, .highlight .cm { color: var(--fg-muted); }
-  .highlight .k, .highlight .kd, .highlight .kn { color: var(--red); }
-  .highlight .s, .highlight .s1, .highlight .s2 { color: var(--cyan); }
-  .highlight .m, .highlight .mi, .highlight .mf { color: var(--orange); }
-  .highlight .nc, .highlight .nf { color: var(--purple); }
-
-  /* MathJax SVG adapts to currentColor, which follows --fg */
-}
